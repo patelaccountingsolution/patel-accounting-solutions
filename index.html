@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patel Accounting Solutions | Accounting, GST, Income Tax &amp; Tally Prime Training</title>
+<meta name="description" content="Patel Accounting Solutions — professional accounting, GST, income tax and Tally Prime training services led by Kishan Patel. Fast, accurate, and practical.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%2312203A%22/><text x=%2250%22 y=%2263%22 font-family=%22Georgia,serif%22 font-size=%2244%22 fill=%22%23B8892B%22 text-anchor=%22middle%22>KP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F0E6;
+    --paper-2:#EAE6D8;
+    --ink:#12203A;
+    --ink-2:#1B2D4F;
+    --gold:#B8892B;
+    --gold-dark:#96701F;
+    --green:#2F6E52;
+    --green-dark:#255A43;
+    --rule:#CFC7AE;
+    --rule-strong:#B9AF8F;
+    --text:#1E1B14;
+    --text-muted:#5B5647;
+    --white:#FFFDF8;
+    --radius:2px;
+    --maxw:1120px;
+    --shadow-stamp: 0 1px 0 rgba(18,32,58,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Ledger rule texture ---------- */
+  .ledger-bg{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 43px,
+      var(--rule) 43px,
+      var(--rule) 44px
+    );
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(242,240,230,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule-strong);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 28px;
+    max-width:var(--maxw);
+    margin:0 auto;
+    gap:16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .seal{
+    width:44px; height:44px; flex:none;
+  }
+  .brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.15;
+  }
+  .brand-text .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    color:var(--ink);
+  }
+  .brand-text .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    gap:28px;
+  }
+  nav a.navlink{
+    font-size:0.88rem;
+    font-weight:500;
+    color:var(--ink-2);
+    position:relative;
+    padding-bottom:3px;
+  }
+  nav a.navlink::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--gold);
+    transition:width 0.25s ease;
+  }
+  nav a.navlink:hover::after{width:100%;}
+  .header-cta{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .icon-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:38px; height:38px;
+    border:1px solid var(--rule-strong);
+    border-radius:50%;
+    color:var(--ink);
+    transition:background 0.2s ease, transform 0.2s ease, border-color .2s ease;
+  }
+  .icon-btn:hover{background:var(--white); transform:translateY(-1px); border-color:var(--gold);}
+  .phone-pill{
+    display:none;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    color:var(--ink);
+    border:1px solid var(--rule-strong);
+    padding:8px 14px;
+    border-radius:20px;
+  }
+  @media (min-width:860px){ .phone-pill{display:flex;} }
+  .menu-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  @media (max-width:859px){
+    nav.navlinks{
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--rule-strong);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:18px 28px 22px;
+      gap:16px;
+      display:none;
+    }
+    nav.navlinks.open{display:flex;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 96px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image: repeating-linear-gradient(
+      to bottom, transparent, transparent 46px, var(--rule) 46px, var(--rule) 47px
+    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+    opacity:0.9;
+    pointer-events:none;
+  }
+  .hero-margin{
+    position:absolute;
+    left:calc(50% - var(--maxw)/2 + 78px);
+    top:0; bottom:0;
+    width:1px;
+    background:var(--rule-strong);
+    opacity:0.7;
+  }
+  @media (max-width:1180px){ .hero-margin{display:none;} }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:760px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--green-dark);
+    background:rgba(47,110,82,0.08);
+    border:1px solid rgba(47,110,82,0.25);
+    padding:6px 14px;
+    border-radius:20px;
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .hero h1{
+    font-size:clamp(2.3rem, 5.2vw, 3.6rem);
+    font-weight:600;
+    line-height:1.08;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold-dark);
+  }
+  .hero .sub{
+    margin-top:22px;
+    font-size:1.05rem;
+    color:var(--text-muted);
+    max-width:520px;
+  }
+  .service-strip{
+    margin-top:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    color:var(--ink-2);
+    letter-spacing:0.02em;
+  }
+  .service-strip span.sep{ color:var(--gold); margin:0 10px; }
+
+  .hero-cta{
+    margin-top:38px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 24px;
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-stamp{
+    background:var(--green);
+    color:var(--white);
+    box-shadow:var(--shadow-stamp);
+  }
+  .btn-stamp:hover{ background:var(--green-dark); transform:translateY(-2px); }
+  .btn-outline{
+    background:transparent;
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+  .btn-outline:hover{ background:var(--ink); color:var(--white); transform:translateY(-2px); }
+
+  .hero-figure{
+    position:absolute;
+    right:max(28px, calc(50% - var(--maxw)/2 + 28px));
+    top:50%;
+    transform:translateY(-50%);
+    width:250px;
+    opacity:0.95;
+  }
+  @media (max-width:980px){ .hero-figure{display:none;} }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:88px 0; }
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:48px;
+    border-bottom:1px solid var(--rule-strong);
+    padding-bottom:20px;
+  }
+  .section-head .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--gold-dark);
+    letter-spacing:0.1em;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem, 3vw, 2.3rem);
+    font-weight:600;
+    margin-top:8px;
+  }
+  .section-head p{
+    max-width:360px;
+    color:var(--text-muted);
+    font-size:0.94rem;
+    text-align:right;
+  }
+  @media (max-width:720px){
+    .section-head{flex-direction:column; align-items:flex-start;}
+    .section-head p{text-align:left;}
+  }
+
+  /* ---------- About ---------- */
+  .about{ background:var(--white); border-top:1px solid var(--rule-strong); border-bottom:1px solid var(--rule-strong); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  @media (max-width:720px){ .about-grid{grid-template-columns:1fr;} }
+  .about-seal{ width:150px; }
+  .about-copy p{
+    color:var(--text-muted);
+    font-size:1.02rem;
+    max-width:640px;
+  }
+  .about-copy .signature{
+    margin-top:26px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--ink);
+  }
+  .about-copy .signature small{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-style:normal;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-top:4px;
+  }
+
+  /* ---------- Why choose us ---------- */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--rule-strong);
+    border:1px solid var(--rule-strong);
+  }
+  @media (max-width:900px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{
+    background:var(--paper);
+    padding:34px 26px;
+    transition:background 0.2s ease;
+  }
+  .why-card:hover{ background:var(--white); }
+  .why-card .ic{ width:34px; height:34px; color:var(--green); margin-bottom:20px; }
+  .why-card h3{ font-size:1.05rem; font-weight:600; margin-bottom:8px; }
+  .why-card p{ color:var(--text-muted); font-size:0.9rem; }
+
+  /* ---------- Achievements (ledger rows) ---------- */
+  .achieve{ background:var(--ink); color:var(--paper); }
+  .achieve .section-head{ border-color:rgba(242,240,230,0.25); }
+  .achieve .section-head h2{ color:var(--paper); }
+  .achieve .section-head p{ color:rgba(242,240,230,0.65); }
+  .achieve .section-head .num{ color:var(--gold); }
+  .ledger-rows{ border-top:1px solid rgba(242,240,230,0.2); }
+  .ledger-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    padding:26px 4px;
+    border-bottom:1px solid rgba(242,240,230,0.2);
+  }
+  .ledger-row .figure{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(2.2rem, 5vw, 3.2rem);
+    font-weight:500;
+    color:var(--gold);
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+  }
+  .ledger-row .figure .n{ min-width:1ch; }
+  .ledger-row .label{
+    font-family:'Inter', sans-serif;
+    font-size:0.95rem;
+    color:rgba(242,240,230,0.8);
+    text-align:right;
+  }
+  .ledger-row .idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:rgba(242,240,230,0.4);
+    margin-right:18px;
+  }
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  @media (max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--white);
+    border:1px solid var(--rule-strong);
+    padding:30px 26px;
+    position:relative;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .service-card:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(18,32,58,0.08); }
+  .service-card .tag-no{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--gold-dark);
+    letter-spacing:0.08em;
+  }
+  .service-card h3{
+    font-size:1.15rem;
+    font-weight:600;
+    margin-top:14px;
+    margin-bottom:10px;
+  }
+  .service-card p{ color:var(--text-muted); font-size:0.92rem; }
+  .service-card.wide{ grid-column:span 1; }
+
+  /* ---------- Contact ---------- */
+  .contact{ background:var(--paper-2); border-top:1px solid var(--rule-strong); }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1.15fr;
+    gap:56px;
+  }
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-info h2{ font-size:clamp(1.7rem,3vw,2.2rem); margin-bottom:16px; }
+  .contact-info > p{ color:var(--text-muted); margin-bottom:34px; max-width:420px; }
+  .contact-list{ display:flex; flex-direction:column; gap:18px; }
+  .contact-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:16px 18px;
+    background:var(--white);
+    border:1px solid var(--rule-strong);
+  }
+  .contact-item .ic{
+    width:22px; height:22px; flex:none; color:var(--green);
+  }
+  .contact-item .lbl{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    display:block;
+    margin-bottom:2px;
+  }
+  .contact-item .val{ font-weight:600; color:var(--ink); font-size:0.95rem; }
+  .contact-item a.val:hover{ color:var(--gold-dark); }
+
+  .contact-form{
+    background:var(--white);
+    border:1px solid var(--rule-strong);
+    padding:36px;
+  }
+  .contact-form .field{ margin-bottom:20px; }
+  .contact-form label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:8px;
+  }
+  .contact-form input, .contact-form textarea{
+    width:100%;
+    border:none;
+    border-bottom:1px solid var(--rule-strong);
+    background:transparent;
+    padding:10px 2px;
+    font-family:'Inter', sans-serif;
+    font-size:0.96rem;
+    color:var(--text);
+  }
+  .contact-form input:focus, .contact-form textarea:focus{
+    outline:none;
+    border-bottom-color:var(--green);
+  }
+  .contact-form textarea{ resize:vertical; min-height:90px; }
+  .contact-form button{ width:100%; justify-content:center; margin-top:8px; }
+  .form-note{ font-size:0.76rem; color:var(--text-muted); margin-top:12px; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:rgba(242,240,230,0.7);
+    padding:56px 0 28px;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:32px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(242,240,230,0.15);
+  }
+  .footer-brand .brand-text .name{ color:var(--paper); }
+  .footer-brand .brand-text .tag{ color:var(--gold); }
+  .footer-links{ display:flex; gap:48px; flex-wrap:wrap; }
+  .footer-col h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  .footer-col a, .footer-col span{
+    display:block;
+    font-size:0.88rem;
+    color:rgba(242,240,230,0.75);
+    margin-bottom:10px;
+  }
+  .footer-col a:hover{ color:var(--paper); }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding-top:24px;
+    font-size:0.78rem;
+    color:rgba(242,240,230,0.5);
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .float-wa{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:60;
+    width:58px; height:58px;
+    border-radius:50%;
+    background:var(--green);
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 22px rgba(47,110,82,0.35);
+    transition:transform 0.2s ease;
+  }
+  .float-wa:hover{ transform:scale(1.06); background:var(--green-dark); }
+  .float-wa svg{ width:28px; height:28px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <svg class="seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" fill="#12203A"/>
+        <circle cx="50" cy="50" r="47" stroke="#B8892B" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="40" stroke="#B8892B" stroke-width="0.75" stroke-dasharray="2 3"/>
+        <text x="50" y="59" font-family="Fraunces, serif" font-size="30" font-weight="600" fill="#F2F0E6" text-anchor="middle">KP</text>
+      </svg>
+      <span class="brand-text">
+        <span class="name">Patel Accounting Solutions</span>
+        <span class="tag">Accounting &middot; GST &middot; Tax &middot; Tally</span>
+      </span>
+    </a>
+    <nav class="navlinks" id="navlinks">
+      <a class="navlink" href="#why">Why Us</a>
+      <a class="navlink" href="#services">Services</a>
+      <a class="navlink" href="#achievements">Achievements</a>
+      <a class="navlink" href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <span class="phone-pill">+91 95109 05653</span>
+      <a class="icon-btn" href="https://wa.me/919510905653" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012.02 22C17.55 22 22 17.52 22 12S17.55 2 12.02 2zm0 18.1c-1.64 0-3.16-.47-4.45-1.28l-.32-.19-3.01.79.8-2.94-.21-.32A8.07 8.07 0 013.94 12c0-4.45 3.63-8.08 8.08-8.08 4.45 0 8.08 3.63 8.08 8.08 0 4.45-3.62 8.1-8.08 8.1zm4.4-6.06c-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.42-.55-.42-.14 0-.3-.02-.46-.02-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.11-.22-.17-.46-.29z"/></svg>
+      </a>
+      <a class="icon-btn" href="mailto:pateltaxservice11@gmail.com" aria-label="Email us">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12203A" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-margin"></div>
+    <div class="wrap">
+      <div class="hero-inner reveal">
+        <span class="eyebrow"><span class="dot"></span>Ahmedabad &middot; Serving businesses &amp; students</span>
+        <h1>Smart accounting.<br>Faster <em>business growth.</em></h1>
+        <p class="sub">Professional accounting, GST and income tax services, plus practical Tally Prime training &mdash; built for business owners who need their books right, and students who want real industry skills.</p>
+        <div class="service-strip">Accounting <span class="sep">/</span> GST <span class="sep">/</span> Income Tax <span class="sep">/</span> Tally Prime Training</div>
+        <div class="hero-cta">
+          <a href="https://wa.me/919510905653" target="_blank" rel="noopener" class="btn btn-stamp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012.02 22C17.55 22 22 17.52 22 12S17.55 2 12.02 2zm0 18.1c-1.64 0-3.16-.47-4.45-1.28l-.32-.19-3.01.79.8-2.94-.21-.32A8.07 8.07 0 013.94 12c0-4.45 3.63-8.08 8.08-8.08 4.45 0 8.08 3.63 8.08 8.08 0 4.45-3.62 8.1-8.08 8.1z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a href="#contact" class="btn btn-outline">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="wrap about-grid reveal">
+      <svg class="about-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" fill="#12203A"/>
+        <circle cx="50" cy="50" r="47" stroke="#B8892B" stroke-width="1.2"/>
+        <circle cx="50" cy="50" r="39" stroke="#B8892B" stroke-width="0.6" stroke-dasharray="2 3"/>
+        <text x="50" y="46" font-family="IBM Plex Mono, monospace" font-size="7" fill="#B8892B" text-anchor="middle" letter-spacing="1">EST. ACCOUNTING</text>
+        <text x="50" y="63" font-family="Fraunces, serif" font-size="26" font-weight="600" fill="#F2F0E6" text-anchor="middle">KP</text>
+        <text x="50" y="76" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#B8892B" text-anchor="middle" letter-spacing="1">&amp; TALLY TRAINING</text>
+      </svg>
+      <div class="about-copy">
+        <h2>Led by Kishan Patel</h2>
+        <p>Patel Accounting Solutions provides professional accounting, GST, income tax and Tally Prime training services. Kishan works directly with business owners and students &mdash; helping businesses improve productivity through smart accounting solutions, and helping students build real, industry-oriented Tally Prime skills through practical training.</p>
+        <div class="signature">Kishan Patel
+          <small>Founder, Patel Accounting Solutions</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="num">01 &mdash; WHY US</span>
+          <h2>Why business owners choose us</h2>
+        </div>
+        <p>Four things every client and student can count on, every time.</p>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v4H4zM4 10h16M4 14h10M4 18h6"/></svg>
+          <h3>Fast Data Entry</h3>
+          <p>Quick and efficient accounting solutions, without cutting corners on quality.</p>
+        </div>
+        <div class="why-card">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7"/></svg>
+          <h3>Accurate</h3>
+          <p>Professional, error-free work you can rely on for filings and records.</p>
+        </div>
+        <div class="why-card">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l9 4-9 4-9-4 9-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg>
+          <h3>Practical Training</h3>
+          <p>Industry-oriented Tally Prime learning, built around real business scenarios.</p>
+        </div>
+        <div class="why-card">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg>
+          <h3>Business Support</h3>
+          <p>Customised accounting solutions built around how your business actually runs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="achieve">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="num">02 &mdash; TRACK RECORD</span>
+          <h2>Our achievements</h2>
+        </div>
+        <p>A running ledger of the trust we've built so far.</p>
+      </div>
+      <div class="ledger-rows reveal">
+        <div class="ledger-row">
+          <span class="figure"><span class="idx">001</span><span class="n">100+</span></span>
+          <span class="label">Business Clients served</span>
+        </div>
+        <div class="ledger-row">
+          <span class="figure"><span class="idx">002</span><span class="n">50+</span></span>
+          <span class="label">Students trained in Tally Prime</span>
+        </div>
+        <div class="ledger-row">
+          <span class="figure"><span class="idx">003</span><span class="n">100%</span></span>
+          <span class="label">Accuracy rate on delivered work</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="num">03 &mdash; SERVICES</span>
+          <h2>What we offer</h2>
+        </div>
+        <p>End-to-end accounting support, from daily entries to full compliance.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="tag-no">01</span>
+          <h3>Accounting &amp; Bookkeeping</h3>
+          <p>Professional accounting and financial records management, kept clean and audit-ready.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag-no">02</span>
+          <h3>GST Services</h3>
+          <p>Registration, entries and return support &mdash; handled accurately and on time.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag-no">03</span>
+          <h3>Income Tax Services</h3>
+          <p>Income tax filing and taxation support for individuals and businesses.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag-no">04</span>
+          <h3>Tally Prime Data Entry</h3>
+          <p>Fast and accurate voucher entries using shortcuts and industry best practice.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag-no">05</span>
+          <h3>Business Support</h3>
+          <p>Accounting solutions built specifically for businesses and traders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid reveal">
+      <div class="contact-info">
+        <span class="num" style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--gold-dark);letter-spacing:0.1em;">04 &mdash; GET IN TOUCH</span>
+        <h2>Let's talk about your books</h2>
+        <p>Reach out on WhatsApp for the fastest reply, or send a message using the form &mdash; we usually respond within a day.</p>
+        <div class="contact-list">
+          <div class="contact-item">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.98.36 1.94.68 2.87a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.21-1.21a2 2 0 012.11-.45c.93.32 1.89.55 2.87.68A2 2 0 0122 16.92z"/></svg>
+            <span><span class="lbl">Phone</span><a class="val" href="tel:+919510905653">+91 95109 05653</a></span>
+          </div>
+          <div class="contact-item">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012.02 22C17.55 22 22 17.52 22 12S17.55 2 12.02 2z"/></svg>
+            <span><span class="lbl">WhatsApp</span><a class="val" href="https://wa.me/919510905653" target="_blank" rel="noopener">Message us directly</a></span>
+          </div>
+          <div class="contact-item">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+            <span><span class="lbl">Email</span><a class="val" href="mailto:pateltaxservice11@gmail.com">pateltaxservice11@gmail.com</a></span>
+          </div>
+          <div class="contact-item">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+            <span><span class="lbl">Instagram</span><a class="val" href="https://instagram.com/patel_accounting_solutions" target="_blank" rel="noopener">@patel_accounting_solutions</a></span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" action="https://formsubmit.co/pateltaxservice11@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New enquiry — Patel Accounting Solutions website">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="Name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone or Email</label>
+          <input type="text" id="phone" name="Phone or Email" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-stamp">Send Message</button>
+        <p class="form-note">Sent directly to our inbox &mdash; no account needed. For urgent queries, WhatsApp is fastest.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" class="brand footer-brand">
+        <svg class="seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="47" fill="#0D1729"/>
+          <circle cx="50" cy="50" r="47" stroke="#B8892B" stroke-width="1.5"/>
+          <text x="50" y="59" font-family="Fraunces, serif" font-size="30" font-weight="600" fill="#F2F0E6" text-anchor="middle">KP</text>
+        </svg>
+        <span class="brand-text">
+          <span class="name">Patel Accounting Solutions</span>
+          <span class="tag">Accounting &middot; GST &middot; Tax &middot; Tally</span>
+        </span>
+      </a>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#why">Why Us</a>
+          <a href="#services">Services</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+919510905653">+91 95109 05653</a>
+          <a href="mailto:pateltaxservice11@gmail.com">pateltaxservice11@gmail.com</a>
+          <a href="https://instagram.com/patel_accounting_solutions" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Patel Accounting Solutions. All rights reserved.</span>
+      <span>Ahmedabad, Gujarat</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/919510905653" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0012.02 22C17.55 22 22 17.52 22 12S17.55 2 12.02 2zm0 18.1c-1.64 0-3.16-.47-4.45-1.28l-.32-.19-3.01.79.8-2.94-.21-.32A8.07 8.07 0 013.94 12c0-4.45 3.63-8.08 8.08-8.08 4.45 0 8.08 3.63 8.08 8.08 0 4.45-3.62 8.1-8.08 8.1zm4.4-6.06c-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.42-.55-.42-.14 0-.3-.02-.46-.02-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.11-.22-.17-.46-.29z"/></svg>
+</a>
+
+<script>
+  // Mobile menu toggle
+  const toggle = document.getElementById('menuToggle');
+  const navlinks = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
